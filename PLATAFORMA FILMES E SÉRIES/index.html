@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <title>NeuroFlix </title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Cursor personalizado -->
+    <div class="cursor" id="cursor"><span>arraste</span></div>
+
+    <!-- ===== Landing: cérebro 3D (estilo Resn) ===== -->
+    <section class="gate landing" id="landing">
+        <canvas id="brainCanvas"></canvas>
+
+        <div class="landing-top">
+            <div class="landing-brand">
+                <canvas id="landingLogo" width="56" height="56"></canvas>
+                <span>NEUROFLIX</span>
+            </div>
+            <span class="landing-tags">Autismo / TDAH / Dislexia / Savant</span>
+        </div>
+
+        <h1 class="landing-title">NEURO<span>FLIX</span></h1>
+
+        <div class="landing-bottom">
+            <p class="landing-sub">Filmes e séries com representação neurodivergente, notas sensoriais e onde assistir.</p>
+            <button type="button" class="enter-btn" id="enterBtn">
+                <span>Entrar na plataforma</span> <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+
+        <div class="drag-hint">Arraste para girar &middot; role para aproximar e desintegrar</div>
+        <div class="dissolve-hint">Continue aproximando para entrar</div>
+    </section>
+
+    <!-- ===== Página de login (com tela de carregamento) ===== -->
+    <section class="gate login-page hidden" id="loginPage">
+        <div class="login-card" id="loginCard">
+            <h2 class="login-title" id="loginTitle">Entrar</h2>
+            <p class="login-sub">Salve seus favoritos e marque o que já assistiu. Seus dados e sua senha ficam apenas neste navegador.</p>
+            <form id="gateLoginForm" class="gate-form" novalidate>
+                <input type="email" id="gateEmail" placeholder="E-mail" required autocomplete="email">
+                <input type="password" id="gatePassword" placeholder="Senha" required autocomplete="current-password">
+                <p class="gate-error" id="gateError" role="alert"></p>
+                <button type="submit" class="enter-btn"><span id="gateSubmitLabel">Entrar</span> <i class="fa-solid fa-arrow-right"></i></button>
+            </form>
+            <p class="gate-mode"><span id="gateModeText">Não tem conta?</span> <button type="button" class="link-btn" id="gateModeBtn">Criar conta</button></p>
+            <div class="login-links">
+                <button type="button" class="link-btn" id="gateGuestBtn">Explorar sem entrar</button>
+                <button type="button" class="link-btn" id="gateBackBtn"><i class="fa-solid fa-arrow-left"></i> Voltar</button>
+            </div>
+        </div>
+
+        <!-- Tela de carregamento -->
+        <div class="loader" id="loader">
+            <canvas id="loaderLogo" class="loader-logo" width="120" height="120"></canvas>
+            <div class="loader-line"><div class="loader-bar"></div></div>
+        </div>
+    </section>
+
+    <!-- Faixa superior preta (estilo Sony Music) -->
+    <div class="topbar">
+        <span class="topbar-brand">NEUROFLIX</span>
+    </div>
+
+    <!-- Header / Navbar -->
+    <header class="navbar" id="navbar">
+        <div class="nav-left">
+            <a href="#" class="logo-link" aria-label="NeuroFlix">
+                <canvas id="logoDots" class="logo-dots" width="76" height="76"></canvas>
+            </a>
+            <nav class="nav-menu">
+                <a href="#" class="nav-link active" data-nav="inicio">Início</a>
+                <a href="#" class="nav-link" data-nav="Filmes">Filmes</a>
+                <a href="#" class="nav-link" data-nav="Séries">Séries</a>
+
+                <!-- Menu Mais (Dropdown) -->
+                <div class="dropdown" id="navDropdown">
+                    <button class="dropdown-toggle" id="dropdownToggle" aria-expanded="false">
+                        Mais <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                    <div class="dropdown-menu">
+                        <a href="#" class="dropdown-item" data-filter="autismo"><i class="fa-solid fa-infinity"></i> Autismo (TEA)</a>
+                        <a href="#" class="dropdown-item" data-filter="tdah"><i class="fa-solid fa-bolt"></i> TDAH</a>
+                        <a href="#" class="dropdown-item" data-filter="dislexia"><i class="fa-solid fa-book-open"></i> Dislexia</a>
+                        <a href="#" class="dropdown-item" data-filter="savant"><i class="fa-solid fa-brain"></i> Síndrome de Savant</a>
+                        <a href="#" class="dropdown-item" data-filter="real"><i class="fa-solid fa-heart"></i> Histórias reais</a>
+                        <a href="#" class="dropdown-item" data-filter="calmo"><i class="fa-solid fa-face-smile"></i> Ritmo calmo (poucos gatilhos)</a>
+                        <a href="#" class="dropdown-item" data-filter="recentes"><i class="fa-solid fa-clock"></i> Lançamentos recentes</a>
+                        <a href="#" class="dropdown-item" data-filter="todos"><i class="fa-solid fa-list"></i> Todos os títulos</a>
+                    </div>
+                </div>
+            </nav>
+        </div>
+
+        <div class="nav-right">
+            <div class="search-container">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" id="searchInput" placeholder="Buscar título, ator ou tema...">
+            </div>
+            <button type="button" class="profile-btn" id="profileBtn" aria-label="Perfil">
+                <span class="user-avatar" id="profileAvatar"><i class="fa-solid fa-user"></i></span>
+                <span class="profile-name" id="profileBtnLabel">Entrar</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Banner (carrossel) -->
+    <section class="hero" id="heroBanner">
+        <div class="hero-bg" id="heroBg"></div>
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+            <div class="hero-badges">
+                <span class="hero-badge badge-red" id="heroBadge1">DESTAQUE</span>
+                <span class="hero-badge badge-purple" id="heroBadge2">AUTISMO</span>
+                <span class="hero-badge badge-purple-dark hidden" id="heroBadge3"></span>
+            </div>
+            <h1 class="hero-title" id="heroTitle">Uma Advogada Extraordinária</h1>
+            <p class="hero-desc" id="heroDesc"></p>
+            <div class="hero-buttons">
+                <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" id="heroWatchBtn">
+                    <i class="fa-solid fa-play"></i> Assistir na Netflix
+                </a>
+                <button class="btn btn-secondary" id="heroInfoBtn">
+                    <i class="fa-solid fa-circle-info"></i> Mais Informações
+                </button>
+            </div>
+        </div>
+
+        <button type="button" class="hero-arrow hero-arrow-left" id="heroPrev" aria-label="Anterior"><i class="fa-solid fa-angle-left"></i></button>
+        <button type="button" class="hero-arrow hero-arrow-right" id="heroNext" aria-label="Próximo"><i class="fa-solid fa-angle-right"></i></button>
+        <div class="hero-dots" id="heroDots"></div>
+    </section>
+
+    <!-- Main Content Area -->
+    <main class="main-container">
+
+        <!-- Section: Autismo -->
+        <section class="category-section" id="sec-autismo">
+            <h2 class="category-title"><i class="fa-solid fa-infinity"></i> Espectro Autista (TEA)</h2>
+            <div class="movie-grid" id="grid-autismo"></div>
+        </section>
+
+        <!-- Section: TDAH & Outras -->
+        <section class="category-section" id="sec-tdah">
+            <h2 class="category-title"><i class="fa-solid fa-bolt"></i> TDAH, Dislexia e Outras Condições</h2>
+            <div class="movie-grid" id="grid-tdah"></div>
+        </section>
+
+        <!-- Section: Search Results (Oculta por padrão) -->
+        <section class="category-section hidden" id="sec-search">
+            <h2 class="category-title"><i class="fa-solid fa-magnifying-glass"></i> Resultados da Busca</h2>
+            <div class="movie-grid" id="grid-search"></div>
+        </section>
+
+    </main>
+
+    <!-- Modal de Detalhes -->
+    <div class="modal-overlay hidden" id="movieModal">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-banner" id="modalBanner">
+                <div class="modal-banner-overlay"></div>
+                <div class="modal-header-info">
+                    <h2 id="modalTitle">Título</h2>
+                    <div class="modal-meta">
+                        <span id="modalType" class="badge-type">Série</span>
+                        <span id="modalTag" class="badge-neuro">Autismo</span>
+                        <span id="modalYear">2021</span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-body">
+                <p id="modalDesc" class="modal-text">Descrição longa...</p>
+                
+                <div class="modal-section">
+                    <h4><i class="fa-solid fa-heart"></i> Representação e Impacto</h4>
+                    <p id="modalRepresentation" class="modal-text"></p>
+                </div>
+
+                <div class="modal-section warning-box">
+                    <h4><i class="fa-solid fa-triangle-exclamation"></i> Notas Sensoriais & Gatilhos</h4>
+                    <p id="modalSensory" class="modal-text"></p>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn-action" id="modalFavBtn"><i class="fa-regular fa-heart"></i> <span>Favoritar</span></button>
+                    <button type="button" class="btn-action" id="modalWatchedBtn"><i class="fa-regular fa-circle-check"></i> <span>Marcar como assistido</span></button>
+                </div>
+
+                <div class="modal-footer">
+                    <h4 class="platforms-title"><i class="fa-solid fa-tv"></i> Onde assistir</h4>
+                    <div class="platform-grid" id="modalPlatforms"></div>
+                    <p class="platform-note">A plataforma em destaque tem o link direto do título; as demais abrem a busca pelo nome.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Perfil -->
+    <div class="modal-overlay hidden" id="profileModal">
+        <div class="modal-content profile-content">
+            <button class="modal-close" id="profileClose"><i class="fa-solid fa-xmark"></i></button>
+
+            <!-- Estado: logado -->
+            <div class="profile-body hidden" id="profileLoggedIn">
+                <div class="profile-header">
+                    <div class="profile-avatar-big" id="profileAvatarBig">N</div>
+                    <div>
+                        <h2 id="profileGreeting">Olá!</h2>
+                        <button type="button" class="link-btn" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Sair</button>
+                    </div>
+                </div>
+                <div class="profile-tabs">
+                    <button type="button" class="profile-tab active" data-tab="favorites"><i class="fa-solid fa-heart"></i> Favoritos <span id="favCount">0</span></button>
+                    <button type="button" class="profile-tab" data-tab="watched"><i class="fa-solid fa-circle-check"></i> Assistidos <span id="watchedCount">0</span></button>
+                </div>
+                <div class="profile-list" id="profileList"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/brain.js"></script>
+    <script src="js/gate.js"></script>
+</body>
+</html>
